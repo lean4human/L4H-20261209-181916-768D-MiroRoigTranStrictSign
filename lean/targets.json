@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-181916-768D-MiroRoigTranStrictSign",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 2$, define the alternating binomial sum\n$$\nc_n=\\sum_{k=0}^{n}(-1)^k\\binom{2n+2}{k}\\bigl(2n^2-1-(2n-1)k\\bigr)^{2n-1}.\n$$\nIs it true that $c_n<0$ for every such $n$?",
+          "title": "Miró-Roig–Tran Strict-Sign Conjecture",
+          "value": "The sign of this integer sum determines the sign of the coefficient of $t^{2n-1}$ in $P_{n,q}(t)$ in Proposition 3.12. For each fixed $n\\ge4$, part (c) uses that sign to establish failure of the weak Lefschetz property for sufficiently large uniform powers."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 2$，定义交错二项式和\n$$\nc_n=\\sum_{k=0}^{n}(-1)^k\\binom{2n+2}{k}\\bigl(2n^2-1-(2n-1)k\\bigr)^{2n-1}\n$$\n是否对每个这样的 $n$ 都有 $c_n<0$？",
+          "title": "Miró-Roig–Tran 严格符号猜想",
+          "value": "这个整数和的符号决定命题 3.12 中 $P_{n,q}(t)$ 的 $t^{2n-1}$ 的系数符号。对每个固定的 $n\\ge4$，命题 3.12(c) 利用该符号推出取充分大的统一幂次时弱 Lefschetz 性质失效。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rosa M. Miró-Roig",
+          "Quang Hoa Tran"
+        ],
+        "locator": "arXiv:2001.06143v1, §3, p. 12, the unnumbered conjecture immediately after the proof of Proposition 3.12, beginning “Based on computations, we conjecture that”.",
+        "path": "README.md",
+        "prior_credit": "Miró-Roig and Tran posed the strict inequality for all integers n ≥ 2 and reported Macaulay2 checks for 2 ≤ n ≤ 400 in arXiv:2001.06143v1. TrureTuring contributors formally prove the full strict inequality in D5.S3.Combinatorics.Splines.MiroRoigTranStrictSign.result at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "1c3f9e6b51cafed9cad44df14e0bc9a10f922686",
+        "sha256": "0a3ebfdbda7926dc063a9cf46f725ac79070a3344fcb041c91d56fe57695ffff"
+      },
+      "state": "preparing",
+      "target_digest": "29d1d91e0ec8164378f3f2b55f381a7e119628d0b25a75eab11b1ba765fd973d"
+    }
+  }
 }
