@@ -24,6 +24,30 @@
           "value": "这个整数和的符号决定命题 3.12 中 $P_{n,q}(t)$ 的 $t^{2n-1}$ 的系数符号。对每个固定的 $n\\ge4$，命题 3.12(c) 利用该符号推出取充分大的统一幂次时弱 Lefschetz 性质失效。"
         }
       },
+      "review": {
+        "boundary_cases": "The first admitted n is 2. The finite sum contains k = 0 and k = n, and n = 0 and n = 1 are outside the premise.",
+        "correspondence": {
+          "conclusion": "The universal target requires the exact coefficient to be strictly less than zero in the ordinary integer order.",
+          "correspondence": "The frozen README reproduces the displayed sum and strict inequality. The frozen Lean definition preserves each summand, and the proposition carries over the whole quantified range.",
+          "definitions": "The function uses the natural range 0 through n, an alternating integer sign, a cast binomial coefficient, and the exact integer affine base and power in the source.",
+          "hypotheses": "The only premise is the inclusive bound 2 ≤ n. The natural binder represents every integer in the source domain.",
+          "reviewer": "site-review-Ii7AMMA8Lmkwzx2m7fRE-Gh9s7dW8-dUcoqF9PUkUIY",
+          "scope": "The full target is the strict negativity in the display. The following monotonicity suggestion and the weak Lefschetz consequence have distinct statements.",
+          "source_statement": "The unnumbered conjecture on p. 12, immediately after the proof of Proposition 3.12, asks whether the displayed alternating integer sum is negative for each integer n ≥ 2."
+        },
+        "dependencies": "The target uses finite sums, natural binomial coefficients, casts and integer arithmetic from Mathlib. The cited TrureTuring theorem is a separate proof dependency.",
+        "domains": "The outer and inner indices are naturals representing the source integers in their respective ranges. The affine base, products and sum live in ℤ.",
+        "evidence": {
+          "audit_sha256": "87776be8fe8ccd3264a7c98dbdcac41b8a89966462cf99782d427686d179a664",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8d5d3acf3cca5783455076a0fb4122c3c29f345d2336bce761cc4e0d07a74f47"
+        },
+        "nonvacuity": "The hypothesis admits n = 2, where the paper records c₂ = −26, and continues to admit all larger natural indices.",
+        "preparer": "site-publication-1c3f9e6b51cafed9cad44df14e0bc9a10f922686",
+        "reviewer": "site-review-Ii7AMMA8Lmkwzx2m7fRE-Gh9s7dW8-dUcoqF9PUkUIY",
+        "source_sha256": "0a3ebfdbda7926dc063a9cf46f725ac79070a3344fcb041c91d56fe57695ffff",
+        "target_digest": "29d1d91e0ec8164378f3f2b55f381a7e119628d0b25a75eab11b1ba765fd973d"
+      },
       "source": {
         "authors": [
           "Rosa M. Miró-Roig",
@@ -35,7 +59,7 @@
         "revision": "1c3f9e6b51cafed9cad44df14e0bc9a10f922686",
         "sha256": "0a3ebfdbda7926dc063a9cf46f725ac79070a3344fcb041c91d56fe57695ffff"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "29d1d91e0ec8164378f3f2b55f381a7e119628d0b25a75eab11b1ba765fd973d"
     }
   }
