@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain starts at n = 2 and includes n = 3. Indices zero and one are outside the premise, as in the source.",
+      "clause": "index-domain",
+      "conclusion": "For each index meeting the bound, the consequent is that the integer coefficient at that index is strictly below zero.",
+      "definitions": "The coefficient is an integer-valued function indexed by n. Its definition embeds the index into the integers before computing the affine base.",
+      "dependencies": "The index and comparison use natural and integer order from Mathlib. No algebraic or spline premise is added to the quantifier.",
+      "hypotheses": "The bound 2 ≤ n is inclusive and is the only premise. The n ≥ 4 bound of Proposition 3.12(c) belongs to its weak Lefschetz consequence.",
+      "nonvacuity": "The index n = 2 satisfies the premise, as do all greater naturals. The reported computational range leaves the universal quantifier unchanged.",
+      "quantifiers": "Every integer at least two has a unique natural representative. The universal natural binder with the bound therefore covers precisely the paper’s indices.",
+      "scope_and_credit": "The inclusive universal range belongs to the conjecture of Miró-Roig and Tran on p. 12. The fixed TrureTuring result covers the same range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints k = 0 and k = n occur. At the first admitted index n = 2 the range is {0, 1, 2} and the outer exponent is three.",
+      "clause": "sum-definition",
+      "conclusion": "The finite expression defines the same c_n appearing in the strict inequality. All summands and their result are integers.",
+      "definitions": "The summand multiplies (−1)^k, the integer cast of Nat.choose (2*n+2) k, and the integer affine base 2n²−1−(2n−1)k raised to natural exponent 2n−1.",
+      "dependencies": "The definition uses Finset.range, finite summation, Nat.choose and integer arithmetic from Mathlib. Its statement is independent of analytic objects.",
+      "hypotheses": "On the source domain n ≥ 2, the natural exponent subtraction evaluates to the stated nonnegative integer. The k range supplies the other natural exponent.",
+      "nonvacuity": "For every admissible n the summation range is nonempty and every factor is defined, including the binomial coefficient at the zero index.",
+      "quantifiers": "For each admissible n, the finite inner index k ranges over every integer from zero to n inclusive through Finset.range (n + 1).",
+      "scope_and_credit": "The displayed expression comes from the conjectural display on p. 12. The separately pinned TrureTuring coefficient has the identical body.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The k = 0 term has integer sign one and binomial factor one. The k = n term is included because n is strictly below n + 1.",
+      "clause": "integer-arithmetic-and-endpoints",
+      "conclusion": "The resulting value belongs to ℤ, so the inequality tests the intended integer value against zero in its ordinary order.",
+      "definitions": "The affine subtractions take place after coercing to ℤ. The alternating sign and cast binomial coefficient are multiplied in ℤ with the integer power.",
+      "dependencies": "All range and arithmetic operations are supplied by Mathlib. No field characteristic, residue q or generator degree d appears in the definition.",
+      "hypotheses": "The sole hypothesis on n is the stated lower bound. Membership ensures k is nonnegative, and n ≥ 2 ensures the same for 2n−1.",
+      "nonvacuity": "The admissible choice n = 2 yields a defined three-term sum. The original paper records its value as c₂ = −26.",
+      "quantifiers": "These conventions apply to every term in the finite sum for each n ≥ 2. Membership in the range supplies the condition on k.",
+      "scope_and_credit": "The arithmetic conventions make the authors’ integer sequence explicit while preserving the original domain, endpoints and exponent.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case n = 2 is included. The source records c₂ = −26 and formulates the same strict comparison at arbitrarily large indices.",
+      "clause": "strict-negativity",
+      "conclusion": "The target states c_n < 0 in the strict integer order for every allowed n. Equality to zero would falsify the conjecture.",
+      "definitions": "The symbol c_n denotes the previous integer sum and is represented by the same coefficient function at the same index n.",
+      "dependencies": "The frozen comparison uses the coefficient and integer order. The separate solution cites the pinned result after unfolding both coefficient definitions.",
+      "hypotheses": "The conclusion requires only n ≥ 2. The polynomial parameter q and the reported numerical upper check at 400 are outside the statement.",
+      "nonvacuity": "The index n = 2 gives a witness for the domain, which is infinite. Finite Macaulay2 checks establish only the reported finite range.",
+      "quantifiers": "The words “for every such n” refer to all integers at least two and are realized by the universal binder and inclusive bound.",
+      "scope_and_credit": "The original display poses strict negativity. The following sentence suggests strict decrease as a distinct assertion, and the pinned proof addresses strict negativity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8d5d3acf3cca5783455076a0fb4122c3c29f345d2336bce761cc4e0d07a74f47",
+  "repository": "lean4human/L4H-20261209-181916-768D-MiroRoigTranStrictSign",
+  "reviewer_operation": "site-review-Ii7AMMA8Lmkwzx2m7fRE-Gh9s7dW8-dUcoqF9PUkUIY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete conjectural display on p. 12 is represented by the frozen README and Target.lean. The clauses anchor the universal lower-bounded integer domain, every term and both limits of the sum, the arithmetic conventions and the strict inequality. Both decoded locales state these obligations. The original paper separately presents the finite computation, stronger strict-decrease suggestion and conditional weak Lefschetz consequence.",
+  "source_digest": "0a3ebfdbda7926dc063a9cf46f725ac79070a3344fcb041c91d56fe57695ffff",
+  "target_id": "proposition"
+}
