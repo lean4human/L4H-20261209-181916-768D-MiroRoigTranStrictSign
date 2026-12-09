@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 2$, define the alternating binomial sum",
+      "id": "index-domain",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n → miroRoigTranCoefficient n < 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nc_n=\\sum_{k=0}^{n}(-1)^k\\binom{2n+2}{k}\\bigl(2n^2-1-(2n-1)k\\bigr)^{2n-1}.\n$$",
+      "id": "sum-definition",
+      "lean_fragment": "def miroRoigTranCoefficient (n : ℕ) : ℤ :=\n  ∑ k ∈ range (n + 1),\n    (-1 : ℤ) ^ k * (Nat.choose (2 * n + 2) k : ℤ) *\n      (2 * (n : ℤ) ^ 2 - 1 - (2 * (n : ℤ) - 1) * (k : ℤ)) ^ (2 * n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The only hypothesis is that $n$ is an integer with $n\\ge 2$. The sum includes both $k=0$ and $k=n$. The affine expression, products, and sum are taken in $\\mathbb{Z}$. The exponents $k$ and $2n-1$ are nonnegative integers.",
+      "id": "integer-arithmetic-and-endpoints",
+      "lean_fragment": "  ∑ k ∈ range (n + 1),\n    (-1 : ℤ) ^ k * (Nat.choose (2 * n + 2) k : ℤ) *\n      (2 * (n : ℤ) ^ 2 - 1 - (2 * (n : ℤ) - 1) * (k : ℤ)) ^ (2 * n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that $c_n<0$ for every such $n$?",
+      "id": "strict-negativity",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n → miroRoigTranCoefficient n < 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1c3f9e6b51cafed9cad44df14e0bc9a10f922686",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target formalizes the full strict-sign conjecture as a universal integer inequality, retaining every summation endpoint, factor and exponent.",
+      "credit": "Rosa M. Miró-Roig and Quang Hoa Tran posed the conjecture and reported Macaulay2 checks through n = 400. TrureTuring contributors supplied the separately pinned formal proof.",
+      "motivation": "The sign of the alternating sum governs the leading coefficient sign used in Proposition 3.12(c) to derive failure of the weak Lefschetz property for sufficiently large generator degrees.",
+      "statement": "For each integer $n\\ge 2$, define the alternating binomial sum\n$$\nc_n=\\sum_{k=0}^{n}(-1)^k\\binom{2n+2}{k}\\bigl(2n^2-1-(2n-1)k\\bigr)^{2n-1}.\n$$\nIs it true that $c_n<0$ for every such $n$?",
+      "title": "Miró-Roig–Tran Strict-Sign Conjecture"
+    },
+    "zh": {
+      "contribution": "冻结目标以全称严格不等式表达原猜想，并保留交错和的两个端点、整数运算与指数。",
+      "credit": "Rosa M. Miró-Roig 与 Quang Hoa Tran 提出猜想，并报告 Macaulay2 检查到 n = 400。TrureTuring 贡献者另有固定声明证明完整不等式。",
+      "motivation": "这个交错和的符号决定命题 3.12(c) 所用多项式最高次项系数的符号，将该不等式与生成元幂次充分大时弱 Lefschetz 性质的失效联系起来。",
+      "statement": "对每个整数 $n\\ge 2$，定义交错二项式和\n$$\nc_n=\\sum_{k=0}^{n}(-1)^k\\binom{2n+2}{k}\\bigl(2n^2-1-(2n-1)k\\bigr)^{2n-1}\n$$\n是否对每个这样的 $n$ 都有 $c_n<0$？",
+      "title": "Miró-Roig–Tran 严格符号猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-181916-768D-MiroRoigTranStrictSign",
+  "review_scope": {
+    "boundary_cases": "The first admitted n is 2. The finite sum contains k = 0 and k = n, and n = 0 and n = 1 are outside the premise.",
+    "correspondence": {
+      "conclusion": "The universal target requires the exact coefficient to be strictly less than zero in the ordinary integer order.",
+      "correspondence": "The frozen README reproduces the displayed sum and strict inequality. The frozen Lean definition preserves each summand, and the proposition carries over the whole quantified range.",
+      "definitions": "The function uses the natural range 0 through n, an alternating integer sign, a cast binomial coefficient, and the exact integer affine base and power in the source.",
+      "hypotheses": "The only premise is the inclusive bound 2 ≤ n. The natural binder represents every integer in the source domain.",
+      "reviewer": "site-review-Ii7AMMA8Lmkwzx2m7fRE-Gh9s7dW8-dUcoqF9PUkUIY",
+      "scope": "The full target is the strict negativity in the display. The following monotonicity suggestion and the weak Lefschetz consequence have distinct statements.",
+      "source_statement": "The unnumbered conjecture on p. 12, immediately after the proof of Proposition 3.12, asks whether the displayed alternating integer sum is negative for each integer n ≥ 2."
+    },
+    "dependencies": "The target uses finite sums, natural binomial coefficients, casts and integer arithmetic from Mathlib. The cited TrureTuring theorem is a separate proof dependency.",
+    "domains": "The outer and inner indices are naturals representing the source integers in their respective ranges. The affine base, products and sum live in ℤ.",
+    "nonvacuity": "The hypothesis admits n = 2, where the paper records c₂ = −26, and continues to admit all larger natural indices.",
+    "preparer": "site-publication-1c3f9e6b51cafed9cad44df14e0bc9a10f922686",
+    "reviewer": "site-review-Ii7AMMA8Lmkwzx2m7fRE-Gh9s7dW8-dUcoqF9PUkUIY",
+    "source_sha256": "0a3ebfdbda7926dc063a9cf46f725ac79070a3344fcb041c91d56fe57695ffff",
+    "target_digest": "29d1d91e0ec8164378f3f2b55f381a7e119628d0b25a75eab11b1ba765fd973d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rosa M. Miró-Roig",
+      "Quang Hoa Tran"
+    ],
+    "locator": "arXiv:2001.06143v1, §3, p. 12, the unnumbered conjecture immediately after the proof of Proposition 3.12, beginning “Based on computations, we conjecture that”.",
+    "path": "README.md",
+    "prior_credit": "Miró-Roig and Tran posed the strict inequality for all integers n ≥ 2 and reported Macaulay2 checks for 2 ≤ n ≤ 400 in arXiv:2001.06143v1. TrureTuring contributors formally prove the full strict inequality in D5.S3.Combinatorics.Splines.MiroRoigTranStrictSign.result at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "revision": "1c3f9e6b51cafed9cad44df14e0bc9a10f922686",
+    "sha256": "0a3ebfdbda7926dc063a9cf46f725ac79070a3344fcb041c91d56fe57695ffff"
+  },
+  "source_digest": "0a3ebfdbda7926dc063a9cf46f725ac79070a3344fcb041c91d56fe57695ffff",
+  "sources": {
+    "README.md": {
+      "sha256": "0a3ebfdbda7926dc063a9cf46f725ac79070a3344fcb041c91d56fe57695ffff"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\nopen scoped BigOperators\n\n/-- The integer sum in Miró-Roig and Tran's conjecture after Proposition 3.12. -/\ndef miroRoigTranCoefficient (n : ℕ) : ℤ :=\n  ∑ k ∈ range (n + 1),\n    (-1 : ℤ) ^ k * (Nat.choose (2 * n + 2) k : ℤ) *\n      (2 * (n : ℤ) ^ 2 - 1 - (2 * (n : ℤ) - 1) * (k : ℤ)) ^ (2 * n - 1)\n\n/-- The strict-sign conjecture on page 12 of arXiv:2001.06143v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n → miroRoigTranCoefficient n < 0\n",
+    "state": "preparing",
+    "target_digest": "29d1d91e0ec8164378f3f2b55f381a7e119628d0b25a75eab11b1ba765fd973d"
+  },
+  "target_id": "proposition"
+}
